@@ -21,9 +21,6 @@ type AccessToken struct {
 	Profile               User      `json:"profile,omitempty"`
 }
 
-type LoginByInnRequest struct {
-}
-
 type LoginByPhoneRequest struct {
 	Phone               string `json:"phone"`
 	RequireTpToBeActive bool   `json:"requireTpToBeActive"`
@@ -40,10 +37,6 @@ type VerifyPhoneCodeRequest struct {
 	Code           string      `json:"code"`
 	ChallengeToken string      `json:"challengeToken"`
 	DeviceInfo     *DeviceInfo `json:"deviceInfo"`
-}
-
-type VerifyPhoneCodeResponse struct {
-	RefreshToken string `json:"refreshToken"`
 }
 
 func (t *AccessToken) IsExpired() bool {
@@ -102,7 +95,7 @@ func (s *AuthSerive) LoginByPhone(ctx context.Context, reqBody *LoginByPhoneRequ
 	return phoneResp, nil
 }
 
-func (s *AuthSerive) VerifyPhoneCode(ctx context.Context, reqBody *VerifyPhoneCodeRequest) (*VerifyPhoneCodeResponse, error) {
+func (s *AuthSerive) VerifyPhoneCode(ctx context.Context, reqBody *VerifyPhoneCodeRequest) (*AccessToken, error) {
 	if reqBody.DeviceInfo == nil {
 		reqBody.DeviceInfo = NewDeviceInfo(generateDeviceID())
 		reqBody.DeviceInfo.MetaDetails.UserAgent = s.client.UserAgent
@@ -115,13 +108,13 @@ func (s *AuthSerive) VerifyPhoneCode(ctx context.Context, reqBody *VerifyPhoneCo
 
 	setAuthHeaders(req)
 
-	verifyResp := new(VerifyPhoneCodeResponse)
-	_, err = s.client.Do(ctx, req, verifyResp)
+	atResp := new(AccessToken)
+	_, err = s.client.Do(ctx, req, atResp)
 	if err != nil {
 		return nil, err
 	}
 
-	return verifyResp, nil
+	return atResp, err
 }
 
 func (s *AuthSerive) RefreshToken(ctx context.Context, token *AccessToken) (*AccessToken, error) {
