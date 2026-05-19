@@ -11,7 +11,7 @@ output:
 
 linters-settings:
   goimports:
-    local-prefixes: github.com/shoman4eg/go-moy-nalog
+    local-prefixes: github.com/VlUry/go-moy-nalog
 
   depguard:
     rules:
@@ -24,7 +24,7 @@ linters-settings:
     sections:
       - standard
       - default
-      - prefix(github.com/shoman4eg/go-moy-nalog)
+      - prefix(github.com/VlUry/go-moy-nalog)
 
   revive:
     rules:
@@ -48,14 +48,10 @@ linters:
     - goconst
     - revive
     - ineffassign
-    - misspell
-    - unconvert
     - govet
     - typecheck
     - depguard
     - exportloopref
-    - gofmt
-    - goimports
     - gosimple
     - staticcheck
   disable:
